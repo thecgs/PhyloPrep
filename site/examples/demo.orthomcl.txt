@@ -1,0 +1,13 @@
+ORTHOMCL1(4 genes,4 taxa): Danio_rerio|ATP6 Gallus_gallus|ATP6 Homo_sapiens|ATP6 Mus_musculus|ATP6
+ORTHOMCL2(4 genes,4 taxa): Danio_rerio|ATP8 Gallus_gallus|ATP8 Homo_sapiens|ATP8 Mus_musculus|ATP8
+ORTHOMCL3(4 genes,4 taxa): Danio_rerio|COX1 Gallus_gallus|COX1 Homo_sapiens|COX1 Mus_musculus|COX1
+ORTHOMCL4(4 genes,4 taxa): Danio_rerio|COX2 Gallus_gallus|COX2 Homo_sapiens|COX2 Mus_musculus|COX2
+ORTHOMCL5(4 genes,4 taxa): Danio_rerio|COX3 Gallus_gallus|COX3 Homo_sapiens|COX3 Mus_musculus|COX3
+ORTHOMCL6(4 genes,4 taxa): Danio_rerio|CYTB Gallus_gallus|CYTB Homo_sapiens|CYTB Mus_musculus|CYTB
+ORTHOMCL7(4 genes,4 taxa): Danio_rerio|ND1 Gallus_gallus|ND1 Homo_sapiens|ND1 Mus_musculus|ND1
+ORTHOMCL8(4 genes,4 taxa): Danio_rerio|ND2 Gallus_gallus|ND2 Homo_sapiens|ND2 Mus_musculus|ND2
+ORTHOMCL9(4 genes,4 taxa): Danio_rerio|ND3 Gallus_gallus|ND3 Homo_sapiens|ND3 Mus_musculus|ND3
+ORTHOMCL10(4 genes,4 taxa): Danio_rerio|ND4 Gallus_gallus|ND4 Homo_sapiens|ND4 Mus_musculus|ND4
+ORTHOMCL11(4 genes,4 taxa): Danio_rerio|ND4L Gallus_gallus|ND4L Homo_sapiens|ND4L Mus_musculus|ND4L
+ORTHOMCL12(4 genes,4 taxa): Danio_rerio|ND5 Gallus_gallus|ND5 Homo_sapiens|ND5 Mus_musculus|ND5
+ORTHOMCL13(4 genes,4 taxa): Danio_rerio|ND6 Gallus_gallus|ND6 Homo_sapiens|ND6 Mus_musculus|ND6

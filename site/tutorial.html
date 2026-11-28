@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PhyloPrep Web tool guide, file requirements, and result interpretation.">
+    <meta name="theme-color" content="#045cc0">
+    <title>PhyloPrep Web Tutorial</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tutorial.css">
+    <script defer src="examples.js"></script>
+    <script defer src="tutorial.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html"><img class="brand-mark" src="icon.svg" alt="" width="30" height="30">PhyloPrep Web</a>
+      <p>Tool guide, file requirements, and result interpretation</p>
+      <span class="topbar-spacer"></span>
+      <a class="repository" href="index.html">Back to tools</a>
+      <a class="repository" href="https://github.com/thecgs/PhyloPrep" target="_blank" rel="noreferrer">Repository ↗</a>
+    </header>
+
+    <main class="tutorial-layout">
+      <nav class="tutorial-directory" aria-label="Tutorial directory">
+        <h2>Tool directory</h2>
+        <div id="tutorial-directory-links" class="tutorial-directory-links"></div>
+      </nav>
+      <section class="tutorial-intro" aria-labelledby="tutorial-title">
+        <p class="eyebrow">PhyloPrep Web guide</p>
+        <h1 id="tutorial-title">PhyloPrep Web tutorial</h1>
+        <p>Use the directory above to jump to a tool. Each entry specifies required and optional files, exact outputs, how to interpret results, and a reproducible command-line example. Browser processing stays local; use the command-line version for large datasets.</p>
+        <p><a id="example-package-link" class="tutorial-download-all" href="downloads/PhyloPrep-Mitochondrial-Examples.zip" download hidden>Download the complete 13-gene mitochondrial example dataset (ZIP)</a></p>
+      </section>
+      <section class="tutorial-conventions" aria-labelledby="file-conventions-title">
+        <h2 id="file-conventions-title">Input-file conventions used throughout PhyloPrep</h2>
+        <div class="tutorial-grid">
+          <section class="tutorial-block"><h3>Aligned FASTA</h3><p>One record begins with <code>&gt;taxon_or_sequence_ID</code>, followed by its sequence on one or more lines. An alignment requires every sequence to have the same aligned length. Use <code>-</code> for an observed alignment gap and <code>?</code>, <code>N</code>, or <code>X</code> for unknown characters where appropriate.</p></section>
+          <section class="tutorial-block"><h3>Pathlist</h3><p>A plain-text file containing <strong>one FASTA path per line</strong>. Blank lines and lines beginning with <code>#</code> are ignored. Paths may be absolute or relative to the pathlist file. Example:<br><code>/data/OG0001.fasta<br>/data/OG0002.fasta</code></p></section>
+          <section class="tutorial-block"><h3>Taxon mapping table</h3><p>A tab-separated two-column file: original FASTA record ID in column 1, desired taxon name in column 2. Do not add a header unless the selected script documents one. Example:<br><code>geneA_001	Taxon_A<br>geneB_042	Taxon_B</code></p></section>
+          <section class="tutorial-block"><h3>Partition file</h3><p>Use the partition file produced by <code>get_supergenes.py</code> when a tool offers <code>-p/--partition</code>. It records each gene's coordinate range in the supermatrix. Do not reuse coordinates after manually editing a matrix; regenerate the partition file instead.</p></section>
+        </div>
+      </section>
+      <section class="tutorial-conventions" aria-labelledby="resume-guide-title">
+        <h2 id="resume-guide-title">Resume a batch or pipeline after interruption</h2>
+        <div class="tutorial-grid">
+          <section class="tutorial-block"><h3>Before running</h3><p>Select an output folder that the browser can write to. PhyloPrep saves verified per-locus alignment checkpoints there, along with the run manifest. Without a selected writable folder, closing the tab also loses unsaved browser-workspace results.</p></section>
+          <section class="tutorial-block"><h3>After reopening</h3><p>Use <strong>Restore settings</strong> when the interrupted-task panel appears. Re-select the same input files and authorize the same output folder. The browser checks input fingerprints, parameters, script bundle, aligner version, and checkpoint hashes before reusing any locus. Changed or unverifiable files are processed again.</p></section>
+          <section class="tutorial-block"><h3>What is restored</h3><p>Tool choice, parameters, output name, and completed-locus count are restored. Browser security requires you to reselect inputs if the browser cannot retain access to them. Checkpoints are reused only when their source files and settings still match.</p></section>
+          <section class="tutorial-block"><h3>Common failure categories</h3><p><strong>Network loading</strong> means Pyodide or a package could not be fetched; retry with a stable connection. <strong>Memory limit</strong> means the browser could not allocate enough memory; reduce loci or use the CLI. <strong>Storage space</strong> means browser or output-folder writes failed; free space or choose another folder. <strong>Input format</strong> points to an unreadable or inconsistent file. <strong>Analysis error</strong> includes remaining processing failures; retain the displayed traceback and reports for diagnosis.</p></section>
+        </div>
+      </section>
+      <section id="tutorial-content" class="tutorial-content" aria-live="polite"></section>
+    </main>
+    <footer>PhyloPrep browser interface · Processing stays local to your browser for supported modules.</footer>
+  </body>
+</html>

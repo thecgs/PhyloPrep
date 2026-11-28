@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 192 192"
+   role="img"
+   aria-label="PhyloPrep"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="icon.svg"
+   inkscape:version="1.4.4 (1:1.4.4+202605061432+dcaf3e7d9e)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="2.8072917"
+     inkscape:cx="15.495362"
+     inkscape:cy="117.55102"
+     inkscape:window-width="2560"
+     inkscape:window-height="1301"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <rect
+     width="192"
+     height="192"
+     fill="#045cc0"
+     id="rect1" />
+  <path
+     d="M51 47h42c23 0 38 13 38 34 0 20-15 34-38 34H75v30H51V47zm24 20v28h16c10 0 16-5 16-14 0-8-6-14-16-14H75z"
+     fill="#fff"
+     id="path1" />
+  <circle
+     cx="139"
+     cy="131"
+     r="13"
+     fill="#9ed3ff"
+     id="circle1" />
+</svg>

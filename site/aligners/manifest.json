@@ -1,0 +1,44 @@
+{
+  "biowasmRevision": "4afa546aa207172355fdf2f639167ea78ace539a",
+  "emscripten": "2.0.25",
+  "maximumMemoryBytes": 4294967296,
+  "allowMemoryGrowth": true,
+  "tools": {
+    "mafft": {
+      "packageVersion": "7.520",
+      "sourceRevision": "52b59f064c600da59bca8233736418fb8bb35d5e",
+      "files": [
+        {
+          "name": "tbfast.js",
+          "sha256": "3df7a690b1215cbc9f1cbeaf308c951a287a8023b4f2a37616610513503daa6b"
+        },
+        {
+          "name": "tbfast.wasm",
+          "sha256": "7f904f716112a058e474fdcbba5ef0fb9b2b7abae1737171e3fe07bf0dccfbf8"
+        },
+        {
+          "name": "dvtditr.js",
+          "sha256": "576b58980cec59a404dad14979eaed51dfacbdbbd35443484c7bdb5998cfcc22"
+        },
+        {
+          "name": "dvtditr.wasm",
+          "sha256": "6b24b40c01a1541a247663d845f58270c49dd8de1b7d958d164796f2cc760139"
+        }
+      ]
+    },
+    "muscle": {
+      "packageVersion": "5.1.0",
+      "sourceRevision": "6c601163998616bb88991931e443c645858e162c",
+      "files": [
+        {
+          "name": "muscle.js",
+          "sha256": "2610962e97c22e132182794e7c3d6701f91b88c1b6fbc78d182bf2401bcbaefe"
+        },
+        {
+          "name": "muscle.wasm",
+          "sha256": "d2d5bf71d735fc40ba5f4fd7492a24563c101856f42ab547983f69db24dcffd0"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+OG0001: Danio_rerio|ATP6 Gallus_gallus|ATP6 Homo_sapiens|ATP6 Mus_musculus|ATP6
+OG0002: Danio_rerio|ATP8 Gallus_gallus|ATP8 Homo_sapiens|ATP8 Mus_musculus|ATP8
+OG0003: Danio_rerio|COX1 Gallus_gallus|COX1 Homo_sapiens|COX1 Mus_musculus|COX1
+OG0004: Danio_rerio|COX2 Gallus_gallus|COX2 Homo_sapiens|COX2 Mus_musculus|COX2
+OG0005: Danio_rerio|COX3 Gallus_gallus|COX3 Homo_sapiens|COX3 Mus_musculus|COX3
+OG0006: Danio_rerio|CYTB Gallus_gallus|CYTB Homo_sapiens|CYTB Mus_musculus|CYTB
+OG0007: Danio_rerio|ND1 Gallus_gallus|ND1 Homo_sapiens|ND1 Mus_musculus|ND1
+OG0008: Danio_rerio|ND2 Gallus_gallus|ND2 Homo_sapiens|ND2 Mus_musculus|ND2
+OG0009: Danio_rerio|ND3 Gallus_gallus|ND3 Homo_sapiens|ND3 Mus_musculus|ND3
+OG0010: Danio_rerio|ND4 Gallus_gallus|ND4 Homo_sapiens|ND4 Mus_musculus|ND4
+OG0011: Danio_rerio|ND4L Gallus_gallus|ND4L Homo_sapiens|ND4L Mus_musculus|ND4L
+OG0012: Danio_rerio|ND5 Gallus_gallus|ND5 Homo_sapiens|ND5 Mus_musculus|ND5
+OG0013: Danio_rerio|ND6 Gallus_gallus|ND6 Homo_sapiens|ND6 Mus_musculus|ND6

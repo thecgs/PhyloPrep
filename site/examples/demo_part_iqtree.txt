@@ -1,0 +1,17 @@
+#nexus
+begin sets;
+    charset ATP6 = 1-681;
+    charset ATP8 = 682-885;
+    charset COX1 = 886-2442;
+    charset COX2 = 2443-3132;
+    charset COX3 = 3133-3915;
+    charset CYTB = 3916-5061;
+    charset ND1 = 5062-6036;
+    charset ND2 = 6037-7080;
+    charset ND3 = 7081-7428;
+    charset ND4 = 7429-8808;
+    charset ND4L = 8809-9102;
+    charset ND5 = 9103-10941;
+    charset ND6 = 10942-11496;
+    charpartition my_genes = :ATP6, :ATP8, :COX1, :COX2, :COX3, :CYTB, :ND1, :ND2, :ND3, :ND4, :ND4L, :ND5, :ND6;
+end;

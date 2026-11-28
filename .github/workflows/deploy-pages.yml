@@ -1,0 +1,82 @@
+name: Deploy PhyloPrep Browser Edition
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Playwright 1.56 does not provide Chromium dependencies for Ubuntu 26.04
+    # (the current ubuntu-latest runner), so keep the browser-test image pinned.
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Validate browser JavaScript
+        run: |
+          node --check site/app.js
+          node --check site/pyodide-worker.js
+          node --check site/browser-disk-fs.js
+          node --check site/browser-hash.js
+          node --check site/browser-reuse.js
+          node --check site/alignment-worker.js
+      - name: Validate Python syntax
+        run: python -m py_compile phyloprep.py MSAP.py MSAP_batch.py alignment_qc.py lib/sequence_audit.py site/browser_runner.py site/build_offline_package.py site/build_examples_archive.py
+      - name: Install test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mafft
+          python -m pip install --upgrade pytest biopython matplotlib
+      - name: Run Python test suite
+        run: python -m pytest -q
+      - name: Verify bundled 4 GiB MAFFT and MUSCLE WebAssembly builds
+        run: |
+          if [ ! -f site/aligners/manifest.json ]; then
+            docker run --rm -e HOME=/tmp -v "$PWD:/src" -w /src emscripten/emsdk:2.0.25 python3 site/build_browser_aligners.py
+          fi
+          node site/aligner-build-test.mjs
+      - name: Bundle original browser scripts
+        run: node site/build-engine.mjs
+      - name: Build downloadable mitochondrial example archive
+        run: python site/build_examples_archive.py
+      - name: Run browser bundle smoke checks
+        run: node site/smoke-test.mjs
+      - name: Build downloadable offline site package
+        if: github.event_name != 'pull_request'
+        run: python site/build_offline_package.py
+      - name: Test memory growth and real browser alignments
+        run: |
+          npm install --prefix "$RUNNER_TEMP/aligner-tests" playwright@1.56.1
+          "$RUNNER_TEMP/aligner-tests/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/aligner-tests/node_modules" node site/aligner-browser-test.cjs
+          NODE_PATH="$RUNNER_TEMP/aligner-tests/node_modules" node site/disk-browser-test.cjs
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
