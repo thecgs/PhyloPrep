@@ -67,6 +67,7 @@ const app = await readFile('site/app.js','utf8');
 const slice = (start,end) => app.slice(app.indexOf(start),app.indexOf(end,app.indexOf(start)));
 const published = new Map(); let processed = 0;
 const context = vm.createContext({ PhyloPrepSave, Blob,
+  activeSavedTask:undefined, saveTaskRecord:()=>{},
   performance:{now:()=>0}, setInterval:()=>1, clearInterval:()=>{},
   showLocusProgress:()=>{}, requireUniqueStems:()=>{}, selectedInputPathList:()=>'',
   externalAlignerLabel:()=> 'MAFFT', batchPathLists:()=>[], mergeTsvContents:()=>'',
@@ -88,10 +89,11 @@ console.log('Four-writer bound, directory caching, deduplication, overwrite seri
 // Exercise the actual app saving helpers, completion warnings and manual retry.
 let logs = [];
 const ui = {
-  command:{textContent:"test command"},run:{disabled:false},cancelRun:{},runtimeStatus:{},saveProgress:{},outputName:{value:''},useNextStep:{},downloadAll:{},chooseFolder:{},downloadSelected:{},
+  command:{textContent:"test command"},run:{disabled:false},cancelRun:{},runtimeStatus:{},saveProgress:{},outputName:{value:''},useNextStep:{},downloadAll:{},chooseFolder:{},downloadSelected:{},savedTaskPanel:{hidden:true},
 };
 const exported = [{name:'a.fa',content:'A'},{name:'b.fa',content:'B'}];
 const integration = vm.createContext({releaseIdleWorkers:()=>{}, PhyloPrepSave, Blob,
+  activeSavedTask:undefined,readTaskRecord:()=>null,saveTaskRecord:()=>{},
   elements:ui,performance:{now:()=>Date.now()},PhyloPrepSave:scope.PhyloPrepSave,
   setConfigurationLocked:()=>{}, localSaveBusy:false, outputDirectoryHandle:undefined,outputSaveSession:undefined,producedFiles:new Map(),generatedFiles:[],
   resolvedFolderFiles:new Map(),preflightGeneration:0,
@@ -224,6 +226,7 @@ console.log('Workflow start snapshots survive subsequent UI/option changes.');
 let validations=0, listBuilds=0, reportMerges=0, finalized=0, aligned=0;
 let finalRequest;
 const adapter=vm.createContext({ PhyloPrepSave, Blob, outputSaveSession:undefined,
+  activeSavedTask:undefined,saveTaskRecord:()=>{},
   performance:{now:()=>0},setInterval:()=>1,clearInterval:()=>{},
   showLocusProgress:()=>{},setRunStage:()=>{},elements:{runtimeStatus:{}},
   externalAlignerLabel:()=> 'MAFFT',publishProducedFiles:async()=>{},
