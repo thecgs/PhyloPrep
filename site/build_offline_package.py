@@ -38,11 +38,15 @@ def main() -> None:
         found_runtime = False
         with tarfile.open(archive_path, "r:bz2") as archive:
             members = archive.getmembers()
+            # GitHub's release tarball stores the contents of the distribution
+            # at its archive root; the CDN adds the `full/` path component.
+            # Anchor extraction on pyodide.js itself so both layouts work.
             runtime_members = [member for member in members if safe_member(member)
-                               and PurePosixPath(member.name).parts[-2:] == ("full", "pyodide.js")]
+                               and PurePosixPath(member.name).name == "pyodide.js"]
             if not runtime_members:
-                raise RuntimeError("The Pyodide release archive has no full/pyodide.js runtime directory.")
-            prefix = PurePosixPath(runtime_members[0].name).parent
+                raise RuntimeError("The Pyodide release archive has no pyodide.js runtime entry point.")
+            runtime_entry = min(runtime_members, key=lambda member: len(PurePosixPath(member.name).parts))
+            prefix = PurePosixPath(runtime_entry.name).parent
             for member in members:
                 path = PurePosixPath(member.name)
                 if not safe_member(member) or prefix not in path.parents:
